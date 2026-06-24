@@ -1,0 +1,35 @@
+{
+  "intent": "build",
+  "features": ["scheduler", "http"],
+  "current_phase": 5,
+  "phases": [
+    {"phase": 0, "name": "intake+projection", "status": "complete"},
+    {"phase": 1, "name": "architecture", "status": "complete"},
+    {"phase": 2, "name": "smart-contracts", "status": "complete", "artifacts": ["contracts/src/ETHPriceRecorder.sol", "contracts/test/ETHPriceRecorder.t.sol", "contracts/script/Deploy.s.sol"]},
+    {"phase": 5, "name": "integration-operator", "status": "complete", "artifacts": ["operator/src/chain.ts", "operator/src/setup.ts", "operator/src/smoke.ts", "operator/src/status.ts", "operator/src/cancel.ts", "operator/src/findExecutor.ts", "README.md", ".env.example"]},
+    {"phase": 7, "name": "verification", "status": "blocked-on-user", "reason": "deploy + live e2e require owner PRIVATE_KEY (not provided); operator typechecks clean and live executor query verified"}
+  ],
+  "files_read": [
+    "skills/ritual/SKILL.md",
+    "skills/ritual-meta-projection/SKILL.md",
+    "skills/ritual-dapp-overview/SKILL.md",
+    "skills/ritual-dapp-scheduler/SKILL.md",
+    "skills/ritual-dapp-http/SKILL.md",
+    "agents/ritual-dapp-builder.md",
+    "skills/ritual-dapp-deploy/SKILL.md",
+    "examples/registry.json"
+  ],
+  "next_file": null,
+  "markers": {
+    "chain_connection": true,
+    "wallet_funded": false,
+    "contract_compiled": true,
+    "contract_deployed": false,
+    "precompile_simulated": false,
+    "precompile_settled": false,
+    "frontend_renders": false,
+    "frontend_connects": false,
+    "e2e_complete": false
+  },
+  "notes": "Headless agent (no frontend). Owner/deployer wallet: 0x0889C3Bf5c0a52B5b0eB0BDFd99EdFF90c37dFE1. 40 HTTP executors registered at build time. Tests: 18/18 pass."
+}

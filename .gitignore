@@ -1,0 +1,17 @@
+# Secrets / env
+.env
+.env.local
+.env.*.local
+
+# Foundry
+contracts/out/
+contracts/cache/
+contracts/broadcast/
+contracts/lib/
+
+# Node
+operator/node_modules/
+node_modules/
+
+# Misc
+.DS_Store

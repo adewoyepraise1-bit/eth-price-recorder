@@ -1,0 +1,25 @@
+{
+  "name": "eth-price-recorder-operator",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Off-chain control plane for the ETHPriceRecorder autonomous agent on Ritual Chain.",
+  "scripts": {
+    "build:contracts": "cd ../contracts && forge build",
+    "find-executor": "tsx src/findExecutor.ts",
+    "smoke": "tsx src/smoke.ts",
+    "setup": "tsx src/setup.ts",
+    "status": "tsx src/status.ts",
+    "watch": "tsx src/status.ts --watch",
+    "cancel": "tsx src/cancel.ts"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "viem": "^2.21.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.6.0"
+  }
+}
